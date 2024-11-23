@@ -1,0 +1,3 @@
+{"drawn_names": {"Felix": "Christus", "Susi": "Felix", "Christus": "Antonia", "Lars": "Papa", "Paul": "Susi"}, "available_names": ["Susi", "Papa", "Mama", "Paul", "Antonia", "Felix", "Lars", "Christus"], 
+"restrictions": {"Antonia": ["Lars", "Christus"], "Susi": ["Lars", "Christus"]}}
+

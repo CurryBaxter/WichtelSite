@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Namen ziehen{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Willkommen, {{ username }}!</h1>
+    <p>Drücke den Knopf, um einen Namen zu ziehen.</p>
+    <form method="post">
+        <input type="submit" value="Ziehen" class="button-primary u-full-width">
+    </form>
+</div>
+{% endblock %}

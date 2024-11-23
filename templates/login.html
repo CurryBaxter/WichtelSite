@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h1>Login</h1>
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+        <form method="post">
+            <label for="username">Benutzername</label>
+            <input type="text" name="username" placeholder="Gib deinen Namen ein" required>
+            <input type="submit" value="Login" class="button-primary">
+        </form>
+
+        <p> Gebt bitte den Namen genauso ein wie ihr ihn in der Tabelle seht </p>
+        <table class="u-full-width">
+            <thead>
+                <tr>
+                    <th>Benutzername</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in valid_users %}
+                <tr>
+                    <td>{{ user }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
