@@ -1,7 +1,11 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 import random
 import json
+import os 
 
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_FILE = os.path.join(BASE_DIR, 'data.json')
 app = Flask(__name__)
 app.secret_key = 'secret_key' # replace later
 
@@ -29,7 +33,7 @@ def draw():
     if not username:
         return redirect(url_for('login'))
     
-    with open('data.json', 'r') as f:
+    with open(DATA_FILE, 'r') as f:
         data = json.load(f)
     
     drawn_names = data['drawn_names']
@@ -62,7 +66,7 @@ def draw():
         drawn_names[username] = drawn_name
         
         # Save the updated data
-        with open('data.json', 'w')as f:
+        with open(DATA_FILE, 'w')as f:
             json.dump(data,f)
         return render_template('result.html', drawn_name=drawn_name)
     
