@@ -3,7 +3,8 @@ from pathlib import Path
 import streamlit as st
 from streamlit.errors import StreamlitSecretNotFoundError
 
-from draw import NAMES, YEAR, draw
+from access_codes import identify
+from draw import YEAR, draw
 
 st.set_page_config(page_title=f"Familienwichteln {YEAR}", page_icon="🎁")
 st.title(f"🎁 Familienwichteln {YEAR}")
@@ -17,6 +18,20 @@ if not isinstance(seed, str) or not seed.strip():
     st.error("Die Runde ist noch nicht eingerichtet. Bitte WICHTEL_SEED in den Streamlit-Secrets hinterlegen.")
     st.stop()
 
+giver = identify(seed, st.session_state.get("access_code", ""))
+if giver is None:
+    with st.form("zugang", clear_on_submit=True):
+        entered = st.text_input("Dein persönlicher Wichtelcode", type="password",
+                                autocomplete="off", max_chars=64)
+        submitted = st.form_submit_button("Los öffnen", type="primary")
+    if submitted:
+        if identify(seed, entered):
+            st.session_state.access_code = entered
+            st.session_state.pop("los_offen", None)
+            st.rerun()
+        st.error("Der Code stimmt nicht. Prüfe bitte den Code aus deiner Einladung.")
+    st.stop()
+
 assets = Path(__file__).parent / "reveal"
 gift_card = st.components.v2.component(
     "wichtelgeschenk",
@@ -25,8 +40,7 @@ gift_card = st.components.v2.component(
     js=(assets / "card.js").read_text(encoding="utf-8"),
 )
 
-if "giver" in st.session_state:
-    giver = st.session_state.giver
+if st.session_state.get("los_offen"):
     try:
         recipient = draw(seed)[giver]
     except ValueError as error:
@@ -35,12 +49,16 @@ if "giver" in st.session_state:
     with st.container(border=True):
         st.write(f"{giver}, du beschenkst dieses Jahr")
         st.header(recipient)
-    if st.button("Ergebnis verbergen"):
-        del st.session_state.giver
-        st.rerun()
+    close_label = "Ergebnis verbergen"
 else:
-    giver = st.selectbox("Wie heißt du?", NAMES, index=None, placeholder="Eigenen Namen auswählen")
+    st.subheader(f"Dein Los, {giver}")
     result = gift_card(data={"giver": giver}, key=f"geschenk_{giver}", on_drawn_change=lambda: None)
-    if giver and result.drawn == giver:
-        st.session_state.giver = giver
+    if result.drawn == giver:
+        st.session_state.los_offen = True
         st.rerun()
+    close_label = "Abmelden"
+
+if st.button(close_label):
+    st.session_state.pop("access_code", None)
+    st.session_state.pop("los_offen", None)
+    st.rerun()

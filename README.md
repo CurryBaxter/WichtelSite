@@ -1,6 +1,6 @@
 # Familienwichteln 2026
 
-Wähle deinen eigenen Namen und tippe auf **Wichtellos ziehen**. Mit **Ergebnis verbergen** gibst du das Gerät an die nächste Person weiter. Beim nächsten Ziehen mit deinem Namen erscheint dasselbe Los. Alle mit Zugriff auf die App können jeden Namen auswählen. Teile sie deshalb nur mit eurer Runde.
+Öffne dein Los mit dem persönlichen Wichtelcode aus deiner Einladung und tippe auf **Wichtellos ziehen**. Beim nächsten Besuch öffnet derselbe Code wieder dein Los. Mit **Ergebnis verbergen** meldest du dich ab, bevor du das Gerät weitergibst.
 
 Alle acht Personen beschenken jeweils genau eine andere Person und erhalten jeweils ein Geschenk. Susi und Antonia ziehen weder Lars noch Christin.
 
@@ -30,6 +30,12 @@ python -c 'from pathlib import Path; import secrets; p = Path(".streamlit/secret
 ```
 
 Starte die App mit `streamlit run app.py`.
+
+## Persönliche Codes verteilen
+
+Als Organisator kannst du die acht Codes mit `python access_codes.py` lokal anzeigen. Schicke jeder Person den App-Link und ihren eigenen Code per privater Nachricht. Wer einen Code kennt, kann das zugehörige Los öffnen.
+
+Die Codes werden aus Jahr, Name und dem vorhandenen privaten `WICHTEL_SEED` abgeleitet. Verwende lokal und in den Streamlit-Secrets denselben Seed. Sein Austausch ändert die Codes und die Auslosung.
 
 ## Eine neue Runde beginnen
 
